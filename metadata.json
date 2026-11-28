@@ -1,0 +1,6 @@
+{
+  "name": "مبادرة قرشين في اللغة العربية",
+  "description": "منصة تعليمية ترفيهية تفاعلية في اللغة العربية تقوم على فكرة المعرفة كنز، إهداء من الطالبة ليان إلى معلمتها الفاضلة أ. روان.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

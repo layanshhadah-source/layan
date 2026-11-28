@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", system-ui, sans-serif;
+  --font-sans: "Tajawal", "Cairo", system-ui, sans-serif;
+  --color-royal-deep: #4C1D95;
+  --color-royal-main: #6D28D9;
+  --color-royal-bright: #7C3AED;
+  --color-turquoise-deep: #0F766E;
+  --color-turquoise-main: #0D9488;
+  --color-turquoise-bright: #06B6D4;
+  --color-gold-deep: #B45309;
+  --color-gold-main: #F59E0B;
+  --color-gold-bright: #FACC15;
+  --color-ink-primary: #1E1340;
+  --color-ink-secondary: #4C446B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display-ar {
+    font-family: var(--font-display);
+  }
+}
+
+/* Soft luminous canvas backdrop with very gentle purple & turquoise light washes */
+.qershain-canvas-bg {
+  background-color: #FBFAFF;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 5%, rgba(124, 58, 237, 0.08), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(6, 182, 212, 0.09), transparent 58%),
+    radial-gradient(ellipse 50% 35% at 50% 95%, rgba(245, 158, 11, 0.06), transparent 60%);
+}
+
+/* 3D Tactile Card Depth */
+.card-3d {
+  box-shadow:
+    0 12px 28px -10px rgba(76, 29, 149, 0.12),
+    0 4px 0 0 rgba(109, 40, 217, 0.1);
+}
+
+.card-3d-turquoise {
+  box-shadow:
+    0 12px 28px -10px rgba(13, 148, 136, 0.14),
+    0 4px 0 0 rgba(13, 148, 136, 0.14);
+}
+
+.card-3d-gold {
+  box-shadow:
+    0 12px 28px -10px rgba(217, 119, 6, 0.15),
+    0 4px 0 0 rgba(245, 158, 11, 0.22);
+}
+
+/* Joyful coin rise, drop, and confetti animations */
+@keyframes coinRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.12);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-36px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-58px) scale(0.9);
+  }
+}
+
+@keyframes coinDropIntoJar {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.8) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.06) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes confettiFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(var(--tx-mid), var(--ty-mid)) rotate(140deg) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx-end), var(--ty-end)) rotate(420deg) scale(0.85);
+  }
+}
+
+.animate-coin-rise {
+  animation: coinRise 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-coin-drop {
+  animation: coinDropIntoJar 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti-piece {
+  animation: confettiFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-coin-rise,
+  .animate-coin-drop,
+  .animate-confetti-piece {
+    animation: none;
+  }
+}
+
+/* Clean print formatting for Digital Excellence Card */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #qershain-excellence-card,
+  #qershain-excellence-card * {
+    visibility: visible;
+  }
+  #qershain-excellence-card {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    max-width: 920px;
+    box-shadow: none !important;
+  }
+}
